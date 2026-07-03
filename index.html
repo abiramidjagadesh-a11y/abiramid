@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abirami D | Executive Portfolio</title>
+    <style>
+        /* --- Modern CSS Core Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #0f2b46;       /* Deep Banking Navy */
+            --secondary: #2563eb;     /* Professional Electric Blue */
+            --accent: #f59e0b;        /* Premium Amber Gold */
+            --text-main: #0f172a;     /* Slate Dark Text */
+            --text-sub: #475569;      /* Slate Muted Text */
+            --bg-canvas: #f8fafc;     /* Clean Off-white */
+            --surface: #ffffff;
+            --gradient-hdr: linear-gradient(135deg, #0f2b46 0%, #1e1b4b 100%);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* --- Scroll Animation Framework --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* --- Header Section Overhaul --- */
+        header {
+            background: var(--gradient-hdr);
+            color: var(--surface);
+            padding: 50px 40px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37,99,234,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .profile-pic {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            outline: 2px solid var(--accent);
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.3);
+            object-fit: cover;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        .header-title h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 6px;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-title h2 {
+            font-size: 1.35rem;
+            color: var(--accent);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-info {
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+            color: #e2e8f0;
+        }
+
+        .contact-info p strong {
+            color: var(--accent);
+        }
+
+        /* --- Standard Content Layout Grid --- */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1.9fr 1.1fr;
+            gap: 35px;
+        }
+
+        @media (max-width: 868px) {
+            .main-content { grid-template-columns: 1fr; }
+            .header-main { flex-direction: column; align-items: flex-start; }
+            .contact-info { width: 100%; }
+        }
+
+        /* --- Component Architecture --- */
+        section {
+            background-color: var(--surface);
+            padding: 35px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 35px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #f1f5f9;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        section:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        h3.section-title {
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f1f5f9;
+            position: relative;
+        }
+
+        h3.section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        section:hover h3.section-title::after {
+            width: 100px;
+        }
+
+        /* --- Premium Experience Timeline Component --- */
+        .timeline {
+            position: relative;
+            padding-left: 25px;
+            border-left: 2px solid #e2e8f0;
+        }
+
+        .job-block {
+            position: relative;
+            margin-bottom: 35px;
+            transition: transform 0.3s;
+        }
+
+        .job-block:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Custom Timeline Node Bullet Indicator */
+        .job-block::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 3px solid var(--secondary);
+            z-index: 2;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .job-block:hover::before {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+
+        .company-name {
+            color: var(--secondary);
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: #f0f4f8;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        ul.bullet-list li {
+            list-style: none;
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            transition: transform 0.2s;
+        }
+
+        ul.bullet-list li:hover {
+            transform: translateX(4px);
+            color: var(--text-main);
+        }
+
+        ul.bullet-list li::before {
+            content: "➔";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+
+        /* --- Dynamic Effects Progress Bar Components --- */
+        .progress-wrapper {
+            margin-bottom: 16px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar-bg {
+            background: #e2e8f0;
+            height: 8px;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            height: 100%;
+            border-radius: 10px;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: loadBar 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes loadBar {
+            to { transform: scaleX(1); }
+        }
+
+        /* Unique fill percentages for clean aesthetic sizing */
+        .w-95 { width: 95%; }
+        .w-90 { width: 90%; }
+        .w-85 { width: 85%; }
+        .w-80 { width: 80%; }
+        .w-75 { width: 75%; }
+
+        /* --- Media Video Player Frame Container --- */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            background-color: #020617;
+            margin-top: 15px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #e2e8f0;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-placeholder-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #64748b;
+            text-align: center;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        /* --- Inline Tags Styling --- */
+        .interest-tag {
+            display: inline-block;
+            background: #f0fdf4;
+            color: #16a34a;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #bbf7d0;
+            transition: all 0.3s;
+        }
+
+        .interest-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(22,163,74,0.15);
+        }
+
+        /* --- Master Footer Footer Design --- */
+        footer {
+            text-align: center;
+            padding-top: 40px;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header Block -->
+    <header>
+        <div class="header-main">
+            <div class="profile-wrapper">
+                <!-- Replace src url down below with local path directory asset logic if required -->
+                <img class="profile-pic" src="abirami profile pic.png" alt="Abirami D Portrait">
+                <div class="header-title">
+                    <h1>ABIRAMI D</h1>
+                    <h2> Banker | Aspiring Financial Rating Analyst</h2>
+                </div>
+            </div>
+            <div class="contact-info">
+                <p><strong>Email:</strong> abiramijagadesh@gmail.com</p>
+                <p><strong>Phone:</strong> +91-7010942808</p>
+                <p style="font-size: 0.85rem; max-width: 260px; color: #cbd5e1;">No 25 Manickam Nagar main road, Kundrathur, Chennai 600069</p>
+                <p style="margin-top: 6px; font-size: 0.9rem;"><strong>Languages:</strong> English, Hindi, Tamil</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Architecture Grid Base Layout -->
+    <div class="main-content">
+        
+        <!-- Main Left Column Section Panel Segment Track Grid -->
+        <div class="left-column">
+            
+            <section style="animation-delay: 0.1s;">
+                <h3 class="section-title">Executive Summary</h3>
+                <p style="color: var(--text-sub); text-align: justify; font-size: 0.98rem;">
+                    Dynamic and detail-oriented Credit Banker with strong experience in credit appraisal, financial statement analysis, and risk assessment across mid-large corporates. Skilled in evaluating business models, analysing cash flows, identifying risk mitigants, and preparing comprehensive CAM/CMA reports. Bringing a solid grounding in banking credit processes along with the ability to interpret ratios, forecast performance, and stress-test scenarios. Now seeking to transition into a full-time Credit Rating Analyst role to contribute to independent credit research, rating rationales, and sector analyses.
+                </p>
+            </section>
+
+            <section style="animation-delay: 0.2s;">
+                <h3 class="section-title">Video Introduction</h3>
+                <p style="font-size: 0.95rem; color: var(--text-sub); margin-bottom: 12px;">
+                    Watch a brief overview of my professional banking background, technical expertise, and career aspirations.
+                </p>
+                <div class="video-container">
+                    <video controls poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%232563eb'><path d='M8 5v14l11-7z'/></svg>">
+                        <source src="profile video.mp4" type="video/mp4">
+                        <div class="video-placeholder-text">
+                            <p style="color: white; font-weight: bold;">[Video Space Container Element]</p>
+                        </div>
+                    </video>
+                </div>
+            </section>
+
+            <!-- Interactive Timeline Experience Track Layout -->
+            <section style="animation-delay: 0.3s;">
+                <h3 class="section-title">Professional Experience</h3>
+                <div class="timeline">
+
+                    <!-- HDFC -->
+                    <div class="job-block">
+                        <div class="job-header">
+                            <div>
+                                <span class="job-title">Relationship Manager -(SME Working Capital Loans)</span><br>
+                                <span class="company-name">HDFC Bank Ltd</span>
+                            </div>
+                            <span class="job-date">06/2024 - 11/2025 | Chennai</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>Conducted End to End credit Appraisal for SME Working Capital Facilities.</li>
+                            <li>Sourced credit proposals from branches and various acquisition channels.</li>
+                            <li>Conducted on-site business visits and verified KYC/ business proof.</li>
+                            <li>Prepared detailed CAMs (Credit Appraisal Memorandums).</li>
+                            <li>Assessed working capital limits using CMA data and MPBF method.</li>
+                            <li>Managed post-disbursement portfolio and monitored Early Warning Signals (EWS).</li>
+                            <li>Handled field follow-ups for overdue accounts and collections.</li>
+                            <li>Ensured compliance with RBI regulations and internal credit policies.</li>
+                        </ul>
+                    </div>
+
+                    <!-- RBL -->
+                    <div class="job-block">
+                        <div class="job-header">
+                            <div>
+                                <span class="job-title">Relationship Manager</span><br>
+                                <span class="company-name">RBL Bank Ltd</span>
+                            </div>
+                            <span class="job-date">05/2023 - 08/2023 | Chennai</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>Sourced potential borrowers through open-market channels and cold calling.</li>
+                            <li>Independently screened prospects based on financials and business model.</li>
+                            <li>Handled sourcing, assessment, documentation, and coordination with risk teams.</li>
+                            <li>Focused on customer due diligence and fraud control.</li>
+                        </ul>
+                    </div>
+
+                    <!-- ICICI -->
+                    <div class="job-block">
+                        <div class="job-header">
+                            <div>
+                                <span class="job-title">Relationship Manager</span><br>
+                                <span class="company-name">ICICI Bank Ltd</span>
+                            </div>
+                            <span class="job-date">12/2021 - 12/2022 | Chennai</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>End-to-end credit appraisal and deal structuring for Business Loan and Overdraft.</li>
+                            <li>Financial analysis including audited financials, projections, and ratio analysis.</li>
+                            <li>Prepared credit appraisal memorandums in line with RBI guidelines.</li>
+                            <li>Managed annual reviews, renewals, and limit enhancements.</li>
+                            <li>Post-sanction monitoring and identification of early warning signals.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Eva Stalin -->
+                    <div class="job-block">
+                        <div class="job-header">
+                            <div>
+                                <span class="job-title">HR Generalist (Marketing / Multitasking)</span><br>
+                                <span class="company-name">Eva Stalin Business School</span>
+                            </div>
+                            <span class="job-date">01/2021 - 09/2021</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>Responsibilities included calling, team leadership, counseling, and handling marketing clients.</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Right Sidebar Segment Panel Space -->
+        <div class="right-column">
+            
+            <!-- Skills with Percentage Values & Progress Bar Effects -->
+            <section style="animation-delay: 0.15s;">
+                <h3 class="section-title">Key Skills</h3>
+                
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>Underwriting</span><span>95%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-95"></div></div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>Financial Statement Analysis</span><span>95%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-95"></div></div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>Risk Assessment</span><span>90%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-90"></div></div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>Portfolio Management</span><span>85%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-85"></div></div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>Financial Modeling</span><span>90%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-90"></div></div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>DCF Modeling</span><span>85%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-85"></div></div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>Trading Comparison</span><span>85%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-85"></div></div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>Equity research reports</span><span>85%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-85"></div></div>
+                </div>
+
+                <h3 class="section-title" style="font-size: 1.1rem; margin-top: 30px; margin-bottom: 15px;">Software Skills</h3>
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>Advanced Excel (Formulas, Modeling)</span><span>90%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-90"></div></div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>MS Office Suite</span><span>95%</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-95"></div></div>
+                </div>
+            </section>
+
+            <!-- Certifications with Progress Values -->
+            <section style="animation-delay: 0.25s;">
+                <h3 class="section-title">Certifications</h3>
+                <div class="progress-wrapper" style="margin-bottom: 15px;">
+                    <div class="progress-meta">
+                        <span style="font-weight: 700; color: var(--text-main);">Credit Analyst Program</span>
+                        <span style="color: var(--secondary);">100%</span>
+                    </div>
+                    <div class="progress-bar-bg" style="height: 6px;"><div class="progress-bar-fill w-100" style="background: var(--secondary); width: 100%;"></div></div>
+                    <p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 4px; font-style: italic;">Eduzi Academy</p>
+                </div>
+                <ul class="bullet-list" style="font-size: 0.85rem; margin-top: 5px;">
+                    <li>Mastered financial modelling and wholesale banking credit appraisal.</li>
+                    <li><strong>Capstone Project:</strong> Credit appraisal for a large Indian Civil Contractor.</li>
+                </ul>
+                <div class="progress-meta">
+                    <span style="font-weight: 700; color: var(--text-main);">Post Graduate Financial Analyst(PGFAP)</span>
+                    <span style="color: var(--secondary);">100%</span>
+                </div>
+                <div class="progress-bar-bg" style="height: 6px;"><div class="progress-bar-fill w-100" style="background: var(--secondary); width: 100%;"></div></div>
+                <p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 4px; font-style: italic;">Imarticus Learning</p>
+            </section>
+
+            <!-- Moved Interests Container Below Certifications -->
+            <section style="animation-delay: 0.4s;">
+                <h3 class="section-title">Interests</h3>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span class="interest-tag">Yoga</span>
+                    <span class="interest-tag">Meditation</span>
+                </div>
+            </section>
+             
+            <!-- Education Layout Metrics Metrics Components -->
+            <section style="animation-delay: 0.35s;">
+                <h3 class="section-title">Education Score Breakdown</h3>
+                
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>MBA (University of Madras)</span><span>58% (5.8 CGPA)</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-75" style="width: 58%;"></div></div>
+                </div>
+
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>BE (Chennai Institute of Tech)</span><span>62% (6.2 CGPA)</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-75" style="width: 62%;"></div></div>
+                </div>
+
+                <div class="progress-wrapper">
+                    <div class="progress-meta"><span>HSC (Govt Higher Secondary)</span><span>61% (6.1 CGPA)</span></div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill w-75" style="width: 61%;"></div></div>
+                </div>
+            </section>
+
+   
+
+
+</style>
+
+        </div>
+    </div>
+
+    <!-- Master Footer -->
+    <footer>
+        <p>&copy; 2026 Abirami D. All Rights Reserved.</p>
+        <p style="font-size: 0.75rem; margin-top: 5px; color: #94a3b8;">Designed for premium executive opportunities.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
